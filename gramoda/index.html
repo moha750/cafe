@@ -116,11 +116,13 @@ function isOpenNow(h){
     if(b <= a){ return shift ? t < b : t >= a; }   // crosses midnight
     return !shift && t >= a && t < b;
   };
-  return check(h[d], false) || check(h[(d+6)%7], true);
+  const any = (slot, shift) => (slot||'').split(',').some(x => check(x, shift));
+  return any(h[d], false) || any(h[(d+6)%7], true);
 }
 
 function fmtSlot(slot){
   if(!slot || slot==='مغلق') return 'مغلق';
+  if(slot.includes(',')) return slot.split(',').map(fmtSlot).join('، ');
   return slot.split('-').map(x=>{let [h,m]=x.trim().split(':').map(Number);const ap=h<12?'ص':'م';h=h%12||12;return h+(m?':'+String(m).padStart(2,'0'):'')+' '+ap;}).join(' – ');
 }
 
