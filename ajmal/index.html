@@ -139,7 +139,7 @@ document.getElementById('app').innerHTML = `
       <p class="sub">اختر المناسب ويوصل طلبك جاهزًا على واتساب المحل.</p>
       <form>
         <fieldset><legend>وش تحتاج؟</legend><div class="opts">${S.services.map((x,i) => `<label><input type="radio" name="kind" value="${esc(x)}" ${i ? '' : 'checked'}><span>${esc(x)}</span></label>`).join('')}</div></fieldset>
-        <fieldset><legend>شكل المكان</legend><div class="opts">${['حرف L','حرف U','جدار واحد','مع جزيرة','ما أدري'].map((x,i) => `<label><input type="radio" name="shape" value="${x}" ${i ? '' : 'checked'}><span>${x}</span></label>`).join('')}</div></fieldset>
+        <fieldset><legend>شكل المكان</legend><div class="opts">${(S.shapes || ['حرف L','حرف U','جدار واحد','مع جزيرة','ما أدري']).map((x,i) => `<label><input type="radio" name="shape" value="${x}" ${i ? '' : 'checked'}><span>${x}</span></label>`).join('')}</div></fieldset>
         <div><label class="l" for="len">الطول التقريبي بالمتر</label><input class="t" id="len" name="len" inputmode="decimal" placeholder="مثال: 5"></div>
         <div><label class="l" for="area">الحي</label><input class="t" id="area" name="area" placeholder="${esc(S.areaHint)}"></div>
         <button class="btn main full" type="submit">${WA}أرسل الطلب على واتساب</button>
@@ -155,7 +155,7 @@ document.getElementById('app').innerHTML = `
     </section>
   </main>
   <footer class="wrap">${S.instagram ? `<p><a href="https://instagram.com/${esc(S.instagram)}" target="_blank" rel="noopener">حسابنا في إنستقرام</a></p>` : ''}<p>${esc(S.name)}</p></footer>
-  <a class="fab" href="${wa('السلام عليكم، أبغى أستفسر عن تفصيل مطبخ')}" target="_blank" rel="noopener">${WA}تواصل عبر واتساب</a>
+  <a class="fab" href="${wa('السلام عليكم، أبغى أستفسر عن ' + (S.ask || 'تفصيل مطبخ'))}" target="_blank" rel="noopener">${WA}تواصل عبر واتساب</a>
   <dialog aria-label="عرض الصورة"><div class="lb">
     <div class="top"><span id="count"></span><button type="button" id="close">إغلاق</button></div>
     <div class="pic"><img id="big" alt=""></div>
