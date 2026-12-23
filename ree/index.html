@@ -112,6 +112,7 @@ function isOpenNow(h){
   const now = new Date(), d = now.getDay(), t = now.getHours()*60+now.getMinutes();
   const check = (slot, shift) => {
     if(!slot || slot === 'مغلق') return false;
+    if(slot === '24h') return !shift;
     const [a,b] = slot.split('-').map(x => { const [hh,mm] = x.trim().split(':').map(Number); return hh*60+(mm||0); });
     if(b <= a){ return shift ? t < b : t >= a; }   // crosses midnight
     return !shift && t >= a && t < b;
@@ -122,6 +123,7 @@ function isOpenNow(h){
 
 function fmtSlot(slot){
   if(!slot || slot==='مغلق') return 'مغلق';
+  if(slot==='24h') return 'مفتوح 24 ساعة';
   if(slot.includes(',')) return slot.split(',').map(fmtSlot).join('، ');
   return slot.split('-').map(x=>{let [h,m]=x.trim().split(':').map(Number);const ap=h<12?'ص':'م';h=h%12||12;return h+(m?':'+String(m).padStart(2,'0'):'')+' '+ap;}).join(' – ');
 }
