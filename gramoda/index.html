@@ -80,6 +80,29 @@
   .social a{width:42px;height:42px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
   .social svg{width:20px;height:20px}
 
+
+  /* follow us */
+  .follow{display:grid;gap:10px}
+  .soc{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--radius);color:#fff;font-weight:800;font-size:16px}
+  .soc svg{width:26px;height:26px;flex:none}
+  .soc span{display:flex;flex-direction:column;line-height:1.3}
+  .soc small{font-weight:500;font-size:13px;opacity:.9;direction:ltr;text-align:right}
+  .soc i{margin-inline-start:auto;font-style:normal;font-size:13px;background:rgba(255,255,255,.2);padding:5px 12px;border-radius:999px}
+  .soc.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+  .soc.tt{background:#111}
+  .soc.sc{background:#fffc00;color:#111}
+  .soc.sc i{background:rgba(0,0,0,.08)}
+  .soc.x{background:#000}
+
+  /* reviews */
+  .rsum{display:flex;align-items:center;gap:10px;margin-bottom:12px;color:var(--muted)}
+  .rsum b{font-size:30px;color:var(--ink)}
+  .stars{color:#f5a623;letter-spacing:1px}
+  .reviews{display:grid;gap:10px}
+  .rev{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .rev p{margin:6px 0 8px;line-height:1.7}
+  .rev .who{color:var(--muted);font-size:13px}
+
   /* floating whatsapp */
   .fab{position:fixed;bottom:18px;inset-inline:18px;max-width:724px;margin:0 auto;background:#25d366;color:#fff;font-weight:800;font-size:17px;border-radius:16px;padding:15px;display:flex;justify-content:center;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(37,211,102,.35);z-index:20}
   .fab svg{width:22px;height:22px}
@@ -95,6 +118,7 @@
 const SITE = {"name": "جرامودا كافيه", "tagline": "تقييم 4.9 من زوارنا في الهفوف", "color": "#8a3b2e", "whatsapp": "966573427117", "phone": "0573427117", "address": "شارع سلمان الفارسي، حي الملك فهد، الهفوف", "hours": ["05:00-02:00", "05:00-02:00", "05:00-02:00", "05:00-02:00", "05:00-02:00", "14:00-02:00", "14:00-02:00"], "cover": "https://lh3.googleusercontent.com/grass-cs/AL4_8WgWm58lV34ILnjVvNnvB_BcGhVRjYLPVc9JVQR8MkKMu1fBwJowIDR3yAAHpeFdReGKUzOmTxO0dh9qgp-SwsRVrRJt6wcYrpAqCAgoaW701JI0QoqVR0Vw1aCqn44KT4vkdX87mfhvUQDM=w1200-k-no", "gallery": ["https://lh3.googleusercontent.com/grass-cs/AL4_8WgWm58lV34ILnjVvNnvB_BcGhVRjYLPVc9JVQR8MkKMu1fBwJowIDR3yAAHpeFdReGKUzOmTxO0dh9qgp-SwsRVrRJt6wcYrpAqCAgoaW701JI0QoqVR0Vw1aCqn44KT4vkdX87mfhvUQDM=w600-k-no", "https://lh3.googleusercontent.com/grass-cs/AL4_8Wic9LTstjnvPpcWjkU7SmTX-nvYuYmpZQLaZDmSdha1iJjoNt1jYt32g9eC_suKH7R4f_vZgoCU06-GT6ODCMxEXLxylXB7E4wmfJVHJQLKpqOjYyTra8Pbq5VqdVbawib__BZgvUCRwk6d=w600-k-no"], "menu": [{"category": "قهوة مختصة", "items": [{"name": "V60", "desc": "محصول اليوم، يُحضّر بالتقطير", "price": "21", "badge": "الأكثر طلبًا"}, {"name": "كورتادو", "desc": "إسبريسو مزدوج مع حليب مخملي", "price": "17"}, {"name": "فلات وايت", "price": "18"}, {"name": "سبانش لاتيه", "desc": "حلو ومتوازن", "price": "20"}]}, {"category": "مشروبات باردة", "items": [{"name": "آيس لاتيه", "price": "19"}, {"name": "كولد برو", "desc": "منقوع 18 ساعة", "price": "22"}, {"name": "ماتشا لاتيه بارد", "price": "21"}]}, {"category": "حلا", "items": [{"name": "سان سباستيان", "desc": "تشيز كيك محروق الوجه", "price": "24"}, {"name": "كوكيز", "price": "12"}, {"name": "كرواسون زبدة", "price": "11"}]}], "demo": "المنيو والأسعار هنا للعرض فقط، نضع منيوكم الفعلي عند التفعيل", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=25.3553954,49.6393536", "mapsEmbed": "https://maps.google.com/maps?q=25.3553954,49.6393536&z=16&output=embed", "waMessage": "السلام عليكم، أبغى أطلب من جرامودا كافيه"};
 
 const ICON = {
+  x:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.2 2.3h3.4l-7.4 8.4L23 21.7h-6.8l-5.3-7-6.1 7H1.4l7.9-9L1 2.3h7l4.8 6.4 5.4-6.4zm-1.2 17.4h1.9L7.1 4.2H5.1l11.9 15.5z"/></svg>',
   wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1.1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.4z"/></svg>',
   pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
   phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
@@ -156,11 +180,16 @@ function render(){
 
   const hours = S.hours ? days.map((d,i) => `<div class="${i===today?'today':''}"><span>${d}</span><span>${esc(fmtSlot(S.hours[i]))}</span></div>`).join('') : '';
 
-  const social = [
-    S.instagram && `<a href="https://instagram.com/${esc(S.instagram)}" aria-label="Instagram">${ICON.ig}</a>`,
-    S.tiktok && `<a href="https://tiktok.com/@${esc(S.tiktok)}" aria-label="TikTok">${ICON.tt}</a>`,
-    S.snapchat && `<a href="https://snapchat.com/add/${esc(S.snapchat)}" aria-label="Snapchat">${ICON.sc}</a>`
-  ].filter(Boolean).join('');
+  const SOC = [
+    ['instagram','ig','إنستقرام',h=>'https://instagram.com/'+h],
+    ['tiktok','tt','تيك توك',h=>'https://tiktok.com/@'+h],
+    ['snapchat','sc','سناب شات',h=>'https://snapchat.com/add/'+h],
+    ['x','x','إكس',h=>'https://x.com/'+h]
+  ];
+  const follow = SOC.filter(([k])=>S[k]).map(([k,c,label,url])=>`<a class="soc ${c}" href="${esc(url(S[k]))}" target="_blank" rel="noopener">${ICON[c]||''}<span>${label}<small>@${esc(S[k])}</small></span><i>تابعنا</i></a>`).join('');
+  const social = SOC.filter(([k])=>S[k]).map(([k,c,label,url])=>`<a href="${esc(url(S[k]))}" aria-label="${label}">${ICON[c]||''}</a>`).join('');
+  const st = n => '★'.repeat(Math.round(n||5)) + '☆'.repeat(5-Math.round(n||5));
+  const reviews = (S.reviews||[]).map(r=>`<div class="rev"><span class="stars">${st(r.stars)}</span><p>${esc(r.text)}</p><div class="who">${esc(r.name)} · مراجعة على خرائط قوقل</div></div>`).join('');
 
   document.getElementById('app').innerHTML = `
     ${S.demo ? `<div class="demo">نموذج تجريبي صُمّم خصيصًا لـ ${esc(S.name)} · ${esc(S.demo)}</div>` : ''}
@@ -181,11 +210,15 @@ function render(){
         <a class="act" href="${S.phone ? 'tel:'+esc(S.phone) : waLink('السلام عليكم')}">${ICON.phone}اتصال</a>
       </div>
 
+      ${follow ? `<section id="follow"><h2>تابعونا</h2><div class="follow">${follow}</div></section>` : ''}
+
       ${menu ? `<section id="menu"><h2>المنيو</h2>
         <nav class="tabs">${(S.menu||[]).map((c,i)=>`<button class="tab ${i?'':'on'}" data-i="${i}">${esc(c.category)}</button>`).join('')}</nav>
         ${menu}</section>` : ''}
 
       ${S.gallery && S.gallery.length ? `<section><h2>من أجوائنا</h2><div class="gallery">${S.gallery.map(g=>`<img loading="lazy" src="${esc(g)}" alt="">`).join('')}</div></section>` : ''}
+
+      ${reviews ? `<section id="reviews"><h2>وش يقولون عنّا</h2>${S.rating ? `<div class="rsum"><b>${esc(S.rating)}</b><span><span class="stars">${st(parseFloat(S.rating))}</span><br>${S.reviewCount ? esc(S.reviewCount)+' تقييم على ' : 'على '}خرائط قوقل</span></div>` : ''}<div class="reviews">${reviews}</div></section>` : ''}
 
       <section id="info"><h2>زورونا</h2>
         <div class="info">
