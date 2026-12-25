@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>سلطانكو للمطابخ والخزائن</title>
 <meta name="description" content="مطابخ وخزائن في الأحساء">
-<meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="سلطانكو للمطابخ والخزائن">
 <meta property="og:description" content="مطابخ وخزائن في الأحساء">
@@ -90,7 +89,7 @@
 <body>
 <div id="app"></div>
 <script>
-const S = {"slug": "sultanco", "name": "سلطانكو للمطابخ والخزائن", "tagline": "مطابخ وخزائن في الأحساء", "color": "#8a2f27", "rating": "5.0", "reviews": 12, "phone": "0500840328", "latLng": "25.4077564,49.5780801", "address": "طريق الملك عبدالعزيز، الأحساء", "services": ["مطبخ", "خزائن ملابس", "مغسلة", "صيانة أو تعديل"], "city": "الأحساء", "areaHint": "مثال: المبرز", "hours": ["09:00-22:00", "09:00-22:00", "09:00-22:00", "09:00-22:00", "10:00-22:00", "16:00-22:00", "09:00-22:00"], "photos": ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg"], "whatsapp": "966500840328", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=25.4077564,49.5780801", "mapsEmbed": "https://maps.google.com/maps?q=25.4077564,49.5780801&z=16&output=embed"};
+const S = {"slug": "sultanco", "name": "سلطانكو للمطابخ والخزائن", "tagline": "مطابخ وخزائن في الأحساء", "color": "#8a2f27", "rating": "5.0", "reviews": 12, "phone": "0500840328", "latLng": "25.4077564,49.5780801", "address": "طريق الملك عبدالعزيز، الأحساء", "services": ["مطبخ", "خزائن ملابس", "مغسلة", "صيانة أو تعديل"], "city": "الأحساء", "areaHint": "مثال: المبرز", "hours": ["09:00-22:00", "09:00-22:00", "09:00-22:00", "09:00-22:00", "10:00-22:00", "16:00-22:00", "09:00-22:00"], "live": true, "workTitle": "تصاميم المطابخ", "photoAlt": "مطبخ من", "tiktok": "user4846873352813", "photos": ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg", "7.jpg", "8.jpg", "9.jpg", "10.jpg", "11.jpg", "12.jpg"], "whatsapp": "966500840328", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=25.4077564,49.5780801", "mapsEmbed": "https://maps.google.com/maps?q=25.4077564,49.5780801&z=16&output=embed"};
 const WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1.1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.4z"/></svg>';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const days = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
@@ -111,9 +110,9 @@ const slot = s => s ? s.split(',').map(p => p.split('-').map(clock).join(' إل�
 
 document.documentElement.style.setProperty('--accent', S.color);
 document.getElementById('app').innerHTML = `
-  <div class="demo">نموذج تجريبي لـ ${esc(S.name)}، والصور من صفحتكم في خرائط قوقل. نضيف أعمالكم وبياناتكم كاملة عند التفعيل.</div>
+  ${S.live ? '' : `<div class="demo">نموذج تجريبي لـ ${esc(S.name)}، والصور من صفحتكم في خرائط قوقل. نضيف أعمالكم وبياناتكم كاملة عند التفعيل.</div>`}
   <header class="hero">
-    <img class="photo" src="cover.jpg" alt="من أعمال ${esc(S.name)}">
+    <img class="photo" src="cover.jpg" alt="${esc(S.photoAlt || 'من أعمال')} ${esc(S.name)}">
     <div class="wrap">
       <h1>${esc(S.name)}</h1>
       <p class="tag">${esc(S.tagline)}</p>
@@ -130,9 +129,9 @@ document.getElementById('app').innerHTML = `
   </header>
   <main class="wrap">
     <section id="work">
-      <h2>أعمالنا</h2>
+      <h2>${esc(S.workTitle || 'أعمالنا')}</h2>
       <p class="sub">اضغط أي صورة واطلب مثلها مباشرة.</p>
-      <div class="grid">${S.photos.map((p,i) => `<button class="shot" data-i="${i}" aria-label="تكبير الصورة ${i+1}"><img loading="lazy" src="${esc(p)}" alt="من أعمال ${esc(S.name)}، صورة ${i+1}"></button>`).join('')}</div>
+      <div class="grid">${S.photos.map((p,i) => `<button class="shot" data-i="${i}" aria-label="تكبير الصورة ${i+1}"><img loading="lazy" src="${esc(p)}" alt="${esc(S.photoAlt || 'من أعمال')} ${esc(S.name)}، صورة ${i+1}"></button>`).join('')}</div>
     </section>
     <section id="quote">
       <h2>اطلب تسعيرة</h2>
@@ -154,7 +153,7 @@ document.getElementById('app').innerHTML = `
       </div>
     </section>
   </main>
-  <footer class="wrap">${S.instagram ? `<p><a href="https://instagram.com/${esc(S.instagram)}" target="_blank" rel="noopener">حسابنا في إنستقرام</a></p>` : ''}<p>${esc(S.name)}</p></footer>
+  <footer class="wrap">${S.instagram ? `<p><a href="https://instagram.com/${esc(S.instagram)}" target="_blank" rel="noopener">حسابنا في إنستقرام</a></p>` : ''}${S.tiktok ? `<p><a href="https://www.tiktok.com/@${esc(S.tiktok)}" target="_blank" rel="noopener">حسابنا في تيك توك</a></p>` : ''}<p>${esc(S.name)}</p></footer>
   <a class="fab" href="${wa('السلام عليكم، أبغى أستفسر عن ' + (S.ask || 'تفصيل مطبخ'))}" target="_blank" rel="noopener">${WA}تواصل عبر واتساب</a>
   <dialog aria-label="عرض الصورة"><div class="lb">
     <div class="top"><span id="count"></span><button type="button" id="close">إغلاق</button></div>
@@ -167,7 +166,7 @@ let cur = 0;
 function show(i){
   cur = (i + S.photos.length) % S.photos.length;
   $('#big').src = S.photos[cur];
-  $('#big').alt = `من أعمال ${S.name}، صورة ${cur+1}`;
+  $('#big').alt = `${S.photoAlt || 'من أعمال'} ${S.name}، صورة ${cur+1}`;
   $('#count').textContent = `${cur+1} من ${S.photos.length}`;
   $('#like').href = wa(`السلام عليكم، أعجبني هذا الشغل وأبغى مثله: ${new URL(S.photos[cur], location.href).href}`);
 }
