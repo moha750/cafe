@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>النبض الاحترافي للمطابخ</title>
+<meta name="description" content="تفصيل مطابخ وخزائن في حي المصيف">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="النبض الاحترافي للمطابخ">
+<meta property="og:description" content="تفصيل مطابخ وخزائن في حي المصيف">
+<meta property="og:image" content="https://moha750.github.io/cafe/nabdpro/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--accent:#4a5a4e;--bg:#f6f5f2;--card:#fff;--ink:#1d1e1c;--muted:#686a65;--line:#e1dfd9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;padding-bottom:92px}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;cursor:pointer}
+  img{display:block}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+  .demo{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:9px 14px}
+
+  .hero{background:var(--card)}
+  .hero .photo{width:100%;height:min(58vh,560px);object-fit:cover}
+  .hero .wrap{padding-top:22px;padding-bottom:26px}
+  h1{font-size:clamp(28px,7vw,46px);font-weight:700;line-height:1.25}
+  .tag{color:var(--muted);font-size:17px;margin-top:4px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:15px}
+  .facts b{font-weight:600}
+  .open{color:#1c7a45;font-weight:600}.closed{color:#a83a2c;font-weight:600}
+  .acts{display:flex;gap:10px;margin-top:18px;max-width:520px}
+  .btn{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;min-height:50px;border-radius:10px;font-weight:600;border:1px solid var(--line);background:var(--card);padding:0 14px}
+  .btn{white-space:nowrap}
+  .acts .main{flex:1.6}
+  .btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn svg{width:20px;height:20px}
+
+  section{padding:36px 0 4px}
+  h2{font-size:24px;font-weight:700}
+  .sub{color:var(--muted);margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .shot{border:0;background:none;padding:0;border-radius:10px;overflow:hidden;aspect-ratio:8/9}
+  .shot img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease-out}
+  @media(hover:hover){.shot:hover img{transform:scale(1.03)}}
+  @media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:12px}}
+
+  form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:16px}
+  fieldset{border:0}
+  legend,label.l{font-weight:600;margin-bottom:8px;display:block}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opts label{position:relative}
+  .opts input{position:absolute;opacity:0;inset:0}
+  .opts span{display:block;border:1px solid var(--line);border-radius:10px;padding:9px 15px;font-size:15px}
+  .opts input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+  .opts input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+  input.t{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+  @media(min-width:760px){form{grid-template-columns:1fr 1fr}form .full{grid-column:1/-1}}
+
+  .info{display:grid;gap:12px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .box h3{font-size:16px;font-weight:600;margin-bottom:6px}
+  .hours div{display:flex;justify-content:space-between;gap:14px;padding:4px 0;font-size:15px}
+  .hours .today{font-weight:700;color:var(--accent)}
+  .map{padding:0;overflow:hidden;min-height:250px}
+  .map iframe{width:100%;height:100%;min-height:250px;border:0;display:block}
+  @media(min-width:760px){.info{grid-template-columns:1fr 1fr}.info .map{grid-column:2;grid-row:1/span 2}}
+  .social{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+  .social a{display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 18px;border-radius:14px;background:var(--ink);color:#fff}
+  .social svg{width:34px;height:34px;flex:none}
+  .social b{display:block;font-size:18px;font-weight:700;line-height:1.4}
+  .social bdi{display:block;font-size:14px;opacity:.8;overflow-wrap:anywhere}
+  .social .go{margin-inline-start:auto;background:#fff;color:var(--ink);border-radius:9px;padding:7px 16px;font-weight:600;font-size:15px}
+  .social .instagram{background:#b5306b}.social .snapchat{background:#fffc00;color:#1d1e1c}.social .snapchat .go{background:#1d1e1c;color:#fff}
+  .score{display:flex;align-items:center;gap:14px;margin:4px 0 16px}
+  .score strong{font-size:44px;line-height:1;font-weight:700}
+  .stars{color:#b87a00;letter-spacing:2px;font-size:19px;line-height:1.3}
+  .revs{display:grid;gap:12px}
+  .revs figure{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .revs blockquote{font-size:17px;font-weight:500}
+  .revs figcaption{color:var(--muted);font-size:14px;margin-top:auto}
+  .more{margin-top:12px}
+  @media(min-width:760px){.revs{grid-template-columns:1fr 1fr}.more{max-width:320px}}
+  footer{padding:32px 0 10px;text-align:center;color:var(--muted);font-size:14px}
+  footer a{text-decoration:underline;text-underline-offset:4px}
+
+  .fab{position:fixed;bottom:14px;inset-inline:16px;max-width:560px;margin:0 auto;background:#147a43;color:#fff;font-weight:600;font-size:17px;border-radius:12px;min-height:54px;display:flex;justify-content:center;align-items:center;gap:10px;z-index:20;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+  .fab svg{width:22px;height:22px}
+
+  dialog{border:0;padding:0;margin:auto;background:#111;color:#fff;width:100%;height:100%;max-width:none;max-height:none}
+  dialog::backdrop{background:#111}
+  .lb{height:100%;display:flex;flex-direction:column}
+  .lb .top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+  .lb .top button,.lb .nav button{background:#2a2a2a;border:0;color:#fff;border-radius:10px;min-height:46px;padding:0 18px}
+  .lb .pic{flex:1;min-height:0;display:grid;place-items:center;padding:0 10px}
+  .lb .pic img{max-width:100%;max-height:100%;width:min(100%,640px);height:100%;object-fit:contain}
+  .lb .nav{display:flex;gap:8px;padding:12px 16px 18px;max-width:640px;width:100%;margin:0 auto}
+  .lb .nav a{flex:1;background:#147a43;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:600;min-height:46px}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const S = {"slug": "nabdpro", "name": "النبض الاحترافي للمطابخ", "tagline": "تفصيل مطابخ وخزائن في حي المصيف", "color": "#4b4a4a", "rating": "4.6", "reviews": 58, "phone": "0547924452", "latLng": "24.7596767,46.690603", "address": "طريق الإمام سعود، المصيف، الرياض", "services": ["مطبخ", "خزائن ملابس", "مغسلة", "صيانة أو تعديل"], "city": "الرياض", "areaHint": "مثال: النرجس", "hours": ["09:00-22:30", "09:00-22:30", "09:00-22:30", "09:00-22:30", "09:00-22:30", "16:00-22:30", "09:00-22:30"], "googleUrl": "https://www.google.com/maps?cid=9690144116775256547&hl=ar", "googleReviews": [{"name": "Yaseen A.", "text": "عمل نظيف بترتيب من البدايه الى النهايه وسريع"}, {"name": "Abdullah A", "text": "شغلهم رائع بصراحة مع أسعار مناسبة"}, {"name": "Abdul Rahman Al Khayyat", "text": "عمل ممتاز واسعار مناسبة"}], "photos": ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg"], "whatsapp": "966547924452", "mapsUrl": "https://www.google.com/maps/search/?api=1&query=24.7596767,46.690603", "mapsEmbed": "https://maps.google.com/maps?q=24.7596767,46.690603&z=16&output=embed"};
+const WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-.9 1.2-.3.2-.6.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1.1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4zM12 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.8 17.8L.1 24l6.4-1.7A11.8 11.8 0 0 0 24 12a11.7 11.7 0 0 0-3.5-8.4z"/></svg>';
+const ICON = {"tiktok": "M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z", "instagram": "M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077", "snapchat": "M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z", "x": "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const days = ['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const wa = m => 'https://wa.me/' + S.whatsapp + '?text=' + encodeURIComponent(m);
+const mins = x => { const [h,m] = x.split(':').map(Number); return h*60 + m; };
+
+// Shop hours are Riyadh time (UTC+3), whatever the visitor's clock says.
+const now = new Date(Date.now() + 3*3600e3), day = now.getUTCDay(), t = now.getUTCHours()*60 + now.getUTCMinutes();
+function isOpen(h){
+  const hit = (list, late) => (list || '').split(',').filter(Boolean).some(s => {
+    const [a,b] = s.split('-').map(mins);
+    return b <= a ? (late ? t < b : t >= a) : (!late && t >= a && t < b);
+  });
+  return hit(h[day], false) || hit(h[(day+6)%7], true);
+}
+const clock = x => { let [h,m] = x.split(':').map(Number); const p = h < 12 ? 'ص' : 'م'; h = h%12 || 12; return h + (m ? ':' + String(m).padStart(2,'0') : '') + ' ' + p; };
+const slot = s => s ? s.split(',').map(p => p.split('-').map(clock).join(' إلى ')).join('، ') : 'مغلق';
+
+// Accounts and reviews are optional per shop. Reviews are exact excerpts from the shop's Google page.
+const NETS = [['tiktok','تيك توك','https://www.tiktok.com/@'],['instagram','إنستقرام','https://instagram.com/'],['snapchat','سناب شات','https://www.snapchat.com/add/'],['x','إكس','https://x.com/']];
+const social = NETS.filter(([k]) => S[k]).map(([k,label,url]) => `<a class="${k}" href="${url}${esc(S[k])}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${ICON[k]}"/></svg><span><b>${label}</b><bdi dir="ltr">@${esc(S[k])}</bdi></span><span class="go">تابعنا</span></a>`).join('');
+const reviews = (S.googleReviews || []).map(v => `<figure><div class="stars" role="img" aria-label="${v.stars || 5} من 5">${"★".repeat(v.stars || 5)}</div><blockquote>"${esc(v.text)}"</blockquote><figcaption>${esc(v.name)}، من مراجعات قوقل</figcaption></figure>`).join('');
+
+document.documentElement.style.setProperty('--accent', S.color);
+document.getElementById('app').innerHTML = `
+  ${S.live ? '' : `<div class="demo">نموذج تجريبي لـ ${esc(S.name)}، والصور من صفحتكم في خرائط قوقل. نضيف أعمالكم وبياناتكم كاملة عند التفعيل.</div>`}
+  <header class="hero">
+    <img class="photo" src="cover.jpg" alt="${esc(S.photoAlt || 'من أعمال')} ${esc(S.name)}">
+    <div class="wrap">
+      <h1>${esc(S.name)}</h1>
+      <p class="tag">${esc(S.tagline)}</p>
+      <div class="facts">
+        <span>تقييم قوقل <b>${esc(S.rating)}</b> من ${esc(S.reviews)} مراجعة</span>
+        ${S.hours ? (isOpen(S.hours) ? '<span class="open">مفتوح الآن</span>' : '<span class="closed">مغلق الآن</span>') : ''}
+      </div>
+      <div class="acts">
+        <a class="btn main" href="#quote">اطلب تسعيرة</a>
+        <a class="btn" href="tel:${esc(S.phone)}">اتصال</a>
+        <a class="btn" href="${esc(S.mapsUrl)}" target="_blank" rel="noopener">الموقع</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    ${social ? `<section id="social"><h2>تابعونا وشوفوا جديدنا</h2><p class="sub">حساباتنا الرسمية.</p><div class="social">${social}</div></section>` : ''}
+    <section id="work">
+      <h2>${esc(S.workTitle || 'أعمالنا')}</h2>
+      <p class="sub">اضغط أي صورة واطلب مثلها مباشرة.</p>
+      <div class="grid">${S.photos.map((p,i) => `<button class="shot" data-i="${i}" aria-label="تكبير الصورة ${i+1}"><img loading="lazy" src="${esc(p)}" alt="${esc(S.photoAlt || 'من أعمال')} ${esc(S.name)}، صورة ${i+1}"></button>`).join('')}</div>
+    </section>
+    ${reviews ? `<section id="reviews"><h2>وش يقول عملاؤنا</h2>
+      <div class="score"><strong>${esc(S.rating)}</strong><div><div class="stars" aria-hidden="true">${"★".repeat(Math.floor(S.rating))}</div><div>من ${esc(S.reviews)} مراجعة في قوقل</div></div></div>
+      <div class="revs">${reviews}</div>
+      <a class="btn more" href="${esc(S.googleUrl || S.mapsUrl)}" target="_blank" rel="noopener">كل المراجعات في قوقل</a></section>` : ''}
+    <section id="quote">
+      <h2>اطلب تسعيرة</h2>
+      <p class="sub">اختر المناسب ويوصل طلبك جاهزًا على واتساب المحل.</p>
+      <form>
+        <fieldset><legend>وش تحتاج؟</legend><div class="opts">${S.services.map((x,i) => `<label><input type="radio" name="kind" value="${esc(x)}" ${i ? '' : 'checked'}><span>${esc(x)}</span></label>`).join('')}</div></fieldset>
+        <fieldset><legend>شكل المكان</legend><div class="opts">${(S.shapes || ['حرف L','حرف U','جدار واحد','مع جزيرة','ما أدري']).map((x,i) => `<label><input type="radio" name="shape" value="${x}" ${i ? '' : 'checked'}><span>${x}</span></label>`).join('')}</div></fieldset>
+        <div><label class="l" for="len">الطول التقريبي بالمتر</label><input class="t" id="len" name="len" inputmode="decimal" placeholder="مثال: 5"></div>
+        <div><label class="l" for="area">الحي</label><input class="t" id="area" name="area" placeholder="${esc(S.areaHint)}"></div>
+        <button class="btn main full" type="submit">${WA}أرسل الطلب على واتساب</button>
+      </form>
+    </section>
+    <section id="visit">
+      <h2>زوروا المعرض</h2>
+      <p class="sub">${esc(S.address)}</p>
+      <div class="info">
+        ${S.hours ? `<div class="box hours"><h3>أوقات العمل</h3>${days.map((d,i) => `<div class="${i===day ? 'today' : ''}"><span>${d}</span><span>${slot(S.hours[i])}</span></div>`).join('')}</div>` : `<div class="box"><h3>أوقات العمل</h3><p>تواصل معنا على واتساب قبل الزيارة.</p></div>`}
+        <div class="box map"><iframe loading="lazy" src="${esc(S.mapsEmbed)}" title="موقع ${esc(S.name)} على الخريطة"></iframe></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><p>${esc(S.name)}</p></footer>
+  <a class="fab" href="${wa('السلام عليكم، أبغى أستفسر عن ' + (S.ask || 'تفصيل مطبخ'))}" target="_blank" rel="noopener">${WA}تواصل عبر واتساب</a>
+  <dialog aria-label="عرض الصورة"><div class="lb">
+    <div class="top"><span id="count"></span><button type="button" id="close">إغلاق</button></div>
+    <div class="pic"><img id="big" alt=""></div>
+    <div class="nav"><button type="button" id="prev">السابق</button><a id="like" target="_blank" rel="noopener">أبغى مثل هذا</a><button type="button" id="next">التالي</button></div>
+  </div></dialog>`;
+
+const $ = q => document.querySelector(q), dlg = $('dialog');
+let cur = 0;
+function show(i){
+  cur = (i + S.photos.length) % S.photos.length;
+  $('#big').src = S.photos[cur];
+  $('#big').alt = `${S.photoAlt || 'من أعمال'} ${S.name}، صورة ${cur+1}`;
+  $('#count').textContent = `${cur+1} من ${S.photos.length}`;
+  $('#like').href = wa(`السلام عليكم، أعجبني هذا الشغل وأبغى مثله: ${new URL(S.photos[cur], location.href).href}`);
+}
+document.querySelectorAll('.shot').forEach(b => b.onclick = () => { show(+b.dataset.i); dlg.showModal(); });
+$('#close').onclick = () => dlg.close();
+$('#prev').onclick = () => show(cur - 1);
+$('#next').onclick = () => show(cur + 1);
+$('form').onsubmit = e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  window.open(wa(['السلام عليكم، أبغى تسعيرة:', 'الطلب: ' + f.get('kind'), 'الشكل: ' + f.get('shape'), f.get('len') && 'الطول التقريبي: ' + f.get('len') + ' متر', f.get('area') && 'الحي: ' + f.get('area')].filter(Boolean).join('\n')), '_blank', 'noopener');
+};
+</script>
+</body>
+</html>
