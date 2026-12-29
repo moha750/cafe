@@ -101,6 +101,14 @@
   .lb .pic img{max-width:100%;max-height:100%;width:min(100%,640px);height:100%;object-fit:contain}
   .lb .nav{display:flex;gap:8px;padding:12px 16px 18px;max-width:640px;width:100%;margin:0 auto}
   .lb .nav a{flex:1;background:#147a43;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:600;min-height:46px}
+  dialog.sheet{background:var(--card);color:var(--ink);height:fit-content;max-height:88vh;overflow:auto;max-width:560px;margin:auto auto 0;border-radius:18px 18px 0 0;padding:20px 18px 24px}
+  dialog.sheet::backdrop{background:rgba(0,0,0,.55)}
+  .sheet h2{font-size:21px}
+  .sheet .num{display:block;direction:ltr;text-align:center;font-size:30px;font-weight:700;letter-spacing:1px;background:var(--bg);border-radius:12px;padding:12px;margin:14px 0 10px;user-select:all;-webkit-user-select:all}
+  .sheet .msg{white-space:pre-line;overflow-wrap:anywhere;background:var(--bg);border-radius:12px;padding:12px 14px;margin:16px 0 10px;font-size:15px;user-select:all;-webkit-user-select:all}
+  .sheet .btn{width:100%}
+  .sheet .btn.wa{background:#147a43;border-color:#147a43;color:#fff}
+  .sheet .tip{border-top:1px solid var(--line);margin:18px 0 14px;padding-top:14px;font-size:15px}
   @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -193,7 +201,16 @@ document.getElementById('app').innerHTML = `
     <div class="top"><span id="count"></span><button type="button" id="close">إغلاق</button></div>
     <div class="pic"><img id="big" alt=""></div>
     <div class="nav"><button type="button" id="prev">السابق</button><a id="like" target="_blank" rel="noopener">أبغى مثل هذا</a><button type="button" id="next">التالي</button></div>
-  </div></dialog>`;
+  </div></dialog>
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-t">
+    <h2 id="sheet-t"></h2>
+    <p class="sub" style="margin:4px 0 0">تطبيق تيك توك ما يفتح واتساب ولا الاتصال من داخله، فانسخ الرقم وتواصل معنا مباشرة.</p>
+    <span class="num">${esc(S.phone)}</span>
+    <button type="button" class="btn wa" data-copy="num">نسخ الرقم</button>
+    <div id="sheet-m"><p class="msg"></p><button type="button" class="btn" data-copy="msg">نسخ الرسالة</button></div>
+    <p class="tip"><b>أو افتح الصفحة في متصفحك:</b> اضغط النقاط الثلاث ••• أعلى الشاشة واختر الفتح في المتصفح، وبعدها تشتغل كل الأزرار.</p>
+    <button type="button" class="btn" id="sheet-x">إغلاق</button>
+  </dialog>`;
 
 const $ = q => document.querySelector(q), dlg = $('dialog');
 let cur = 0;
@@ -211,8 +228,38 @@ $('#next').onclick = () => show(cur + 1);
 $('form').onsubmit = e => {
   e.preventDefault();
   const f = new FormData(e.target);
-  window.open(wa(['السلام عليكم، أبغى تسعيرة:', 'الطلب: ' + f.get('kind'), 'الشكل: ' + f.get('shape'), f.get('len') && 'الطول التقريبي: ' + f.get('len') + ' متر', f.get('area') && 'الحي: ' + f.get('area')].filter(Boolean).join('\n')), '_blank', 'noopener');
+  openWa(wa(['السلام عليكم، أبغى تسعيرة:', 'الطلب: ' + f.get('kind'), 'الشكل: ' + f.get('shape'), f.get('len') && 'الطول التقريبي: ' + f.get('len') + ' متر', f.get('area') && 'الحي: ' + f.get('area')].filter(Boolean).join('\n')));
 };
+
+// TikTok's in-app browser refuses to open other apps (WhatsApp, phone), so offer copy instead.
+// Add ?inapp=1 to any page to preview this.
+const inTikTok = /musical_ly|bytedance|tiktok|trill|aweme/i.test(navigator.userAgent) || /(^|\.)tiktok\.com$/.test((() => { try { return new URL(document.referrer).hostname; } catch { return ''; } })()) && /Mobi|Android|iPhone/i.test(navigator.userAgent) || /[?&]inapp=1/.test(location.search);
+const sheet = $('#sheet');
+function showSheet(url){
+  const msg = url.startsWith('tel:') ? '' : new URL(url).searchParams.get('text') || '';
+  $('#sheet-t').textContent = msg ? 'تواصل معنا على واتساب' : 'اتصل بنا';
+  $('#sheet-m').hidden = !msg;
+  $('.msg').textContent = msg;
+  sheet.querySelectorAll('[data-copy]').forEach(b => b.textContent = b.dataset.copy === 'num' ? 'نسخ الرقم' : 'نسخ الرسالة');
+  sheet.showModal();
+}
+function openWa(url){ inTikTok ? showSheet(url) : window.open(url, '_blank', 'noopener'); }
+if (inTikTok) document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="https://wa.me/"],a[href^="tel:"]');
+  if (a) { e.preventDefault(); showSheet(a.getAttribute('href')); }
+});
+async function copy(text){
+  try { await navigator.clipboard.writeText(text); return true; } catch {}
+  const x = document.createElement('textarea');
+  x.value = text; x.readOnly = true; x.style.cssText = 'position:fixed;top:0;opacity:0';
+  sheet.append(x); x.select(); x.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch {}
+  x.remove(); return ok;
+}
+sheet.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
+  b.textContent = await copy(b.dataset.copy === 'num' ? S.phone : $('.msg').textContent) ? 'تم النسخ ✓' : 'اضغط مطوّلًا على النص لنسخه';
+});
+$('#sheet-x').onclick = () => sheet.close();
 </script>
 </body>
 </html>
